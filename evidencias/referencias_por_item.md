@@ -1,7 +1,7 @@
 # Evidencia por ítem
 
 Rutas relativas a la carpeta del proyecto. El archivo Word contiene estas referencias en la columna de evidencia; las entradas No cumple dejan la celda vacía.
-Fecha local: 3 de diciembre de 2026. App: http://127.0.0.1:5173/. Versión del código: commit local c3a9e0b.
+Fecha local: 3 de diciembre de 2026. App: http://127.0.0.1:5173/. Repositorio: https://github.com/CrissDFC/slj-accounting. Versión del código: https://github.com/CrissDFC/slj-accounting/commit/c3a9e0b.
 Las páginas citadas corresponden a Informe técnico de accesibilidad SJL.pdf. Para revisar una línea de código, abra el archivo indicado y vaya al número después de los dos puntos.
 
 ## A1 — Parcial
@@ -16,9 +16,9 @@ Las páginas citadas corresponden a Informe técnico de accesibilidad SJL.pdf. P
 
 **Cómo comprobarlo:** Revisar las seis filas de la tabla del informe y localizar los elementos citados en el CSS y el diálogo.
 
-## A3 — Parcial
+## A3 — Cumple
 
-**Dónde está:** Informe técnico PDF, pp. 1-2; src/App.jsx:59-103 (ajustes), 380-391 (audio), 552-573 (vistas). Falta enlace externo.
+**Dónde está:** Informe técnico PDF, pp. 1-2; src/App.jsx:59-103,380-391,552-573; commit GitHub c3a9e0b.
 
 **Cómo comprobarlo:** Abrir las cinco vistas mediante el menú; probar ajustes y escuchar o leer el resumen de audio.
 

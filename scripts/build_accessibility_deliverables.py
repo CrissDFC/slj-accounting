@@ -22,7 +22,7 @@ project = {
     1: 'SJL Accounting Advice Hub',
     2: 'Cristian Danilo Fonseca Castro',
     3: 'Web; React, Vite, HTML, CSS y JavaScript.',
-    4: 'Local: http://127.0.0.1:5173/; remoto: pendiente.',
+    4: 'App local: 127.0.0.1:5173; GitHub: CrissDFC/slj-accounting. Despliegue pendiente.',
     5: 'Instituciones financieras; asesoría contable y operativa.',
     6: 'Meta WCAG 2.1 AA; auditoría integral pendiente.',
 }
@@ -33,7 +33,7 @@ for row, answer in project.items():
             run.font.size = Pt(8)
 
 statuses = {
-    'A1': 'Parcial', 'A2': 'Cumple', 'A3': 'Parcial', 'A4': 'Cumple', 'A5': 'Cumple',
+    'A1': 'Parcial', 'A2': 'Cumple', 'A3': 'Cumple', 'A4': 'Cumple', 'A5': 'Cumple',
     'B1': 'Cumple', 'B2': 'Parcial', 'B3': 'Cumple', 'B4': 'Parcial', 'B5': 'Parcial',
     'B6': 'Cumple', 'B7': 'Parcial', 'B8': 'Cumple',
     'C1': 'No cumple', 'C2': 'No cumple', 'C3': 'Parcial', 'C4': 'No cumple',
@@ -42,7 +42,7 @@ statuses = {
 evidence = {
     'A1': 'Informe técnico PDF, p. 1 (caso de portada); src/styles.css:66-80 (foto y capa). Falta medición y captura.',
     'A2': 'Informe técnico PDF, p. 1 (tabla de 6 barreras); src/styles.css:66-80 y src/App.jsx:430-479 (elementos analizados).',
-    'A3': 'Informe técnico PDF, pp. 1-2; src/App.jsx:59-103 (ajustes), 380-391 (audio), 552-573 (vistas). Falta enlace externo.',
+    'A3': 'Informe técnico PDF, pp. 1-2; src/App.jsx:59-103,380-391,552-573; commit GitHub c3a9e0b.',
     'A4': 'Informe técnico PDF, p. 1 (tabla POUR); src/App.jsx:241-247, 472-484 y 553-573.',
     'A5': 'src/App.jsx:395-413 (declaración); vista /?view=accessibility; Informe técnico PDF, pp. 1 y 6 (normativa y E5).',
     'B1': 'Informe técnico PDF, p. 2: fichas de Valeria, Andrés y Lucía con objetivo, contexto y tecnología de apoyo.',
@@ -118,8 +118,8 @@ def table(headers, rows, widths):
 
 p('Informe técnico de accesibilidad<br/>SJL Accounting Advice Hub', 'CoverTitleCustom')
 p('Cristian Danilo Fonseca Castro · 3 de diciembre de 2026')
-p('Aplicación local: http://127.0.0.1:5173/ · Tecnologías: React 19, Vite 7, HTML, CSS y JavaScript.')
-p('<b>Conclusión.</b> El prototipo incorpora cinco vistas navegables además de una declaración de accesibilidad, formulario con validación nativa, imágenes descriptivas, audio con transcripción y controles de personalización. La compilación y 15 pruebas automatizadas pasan. No hay base para declarar conformidad integral WCAG 2.1 AA: faltan auditorías completas, pruebas reales, publicación y repositorio remoto.')
+p('Aplicación local: http://127.0.0.1:5173/ · Repositorio: https://github.com/CrissDFC/slj-accounting · Tecnologías: React 19, Vite 7, HTML, CSS y JavaScript.')
+p('<b>Conclusión.</b> El prototipo incorpora cinco vistas navegables además de una declaración de accesibilidad, formulario con validación nativa, imágenes descriptivas, audio con transcripción y controles de personalización. La compilación y 15 pruebas automatizadas pasan. No hay base para declarar conformidad integral WCAG 2.1 AA: faltan auditorías completas, pruebas reales y publicación de la aplicación.')
 h('1. Fundamentación y alcance')
 p('La usabilidad considera si una persona logra una tarea con claridad y eficiencia. La accesibilidad exige además que pueda realizarla con distintas capacidades y tecnologías de apoyo. En la portada, el texto sobre una fotografía puede resultar legible para una persona sin baja visión, pero su contraste cambia según la zona de la imagen; por ello este caso requiere medición visual y no se da por aprobado. La meta técnica es WCAG 2.1 nivel AA, no una certificación.')
 p('Enfoque de diseño centrado en el usuario: se priorizaron tareas de explorar servicios, conocer la experiencia y preparar una consulta. Diseño para Todos: se incorporó una ruta clara entre vistas, preferencias de lectura persistentes y equivalencia textual del audio. Estas decisiones están visibles en las rutas de la app y en src/App.jsx.')
@@ -204,7 +204,7 @@ p('No se realizaron. El usuario confirmó que aún no dispone de participantes. 
 h('9. Estado de los entregables')
 table(['Entregable', 'Estado comprobado'], [
     ('E1 informe técnico PDF', 'Este archivo; apartados y limitaciones explícitos'),
-    ('E2 app y repositorio', 'App local activa; publicación y repositorio remoto pendientes'),
+    ('E2 app y repositorio', 'App local activa; GitHub: CrissDFC/slj-accounting; despliegue público pendiente'),
     ('E3 prototipo', 'App local navegable; enlace externo pendiente'),
     ('E4 evidencias', 'Código, pruebas y este informe; grabaciones y exportaciones pendientes'),
     ('E5 declaración', 'Visible en /?view=accessibility'),
@@ -269,7 +269,7 @@ lines = [
     '# Evidencia por ítem',
     '',
     'Rutas relativas a la carpeta del proyecto. El archivo Word contiene estas referencias en la columna de evidencia; las entradas No cumple dejan la celda vacía.',
-    'Fecha local: 3 de diciembre de 2026. App: http://127.0.0.1:5173/. Versión del código: commit local c3a9e0b.',
+    'Fecha local: 3 de diciembre de 2026. App: http://127.0.0.1:5173/. Repositorio: https://github.com/CrissDFC/slj-accounting. Versión del código: https://github.com/CrissDFC/slj-accounting/commit/c3a9e0b.',
     'Las páginas citadas corresponden a Informe técnico de accesibilidad SJL.pdf. Para revisar una línea de código, abra el archivo indicado y vaya al número después de los dos puntos.',
     '',
 ]

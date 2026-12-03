@@ -10,6 +10,8 @@ La evidencia y los límites del examen están en [Informe técnico de accesibili
 
 La ruta exacta de cada evidencia del Word y el modo de comprobarla están en [evidencias/referencias_por_item.md](./evidencias/referencias_por_item.md).
 
+Repositorio remoto: [CrissDFC/slj-accounting](https://github.com/CrissDFC/slj-accounting). La aplicación aún se ejecuta localmente.
+
 Landing editorial institucional creada en React + Vite. Funciona únicamente en local y no incluye publicación, backend, analítica ni envío real de formularios.
 
 ## Ejecutar
