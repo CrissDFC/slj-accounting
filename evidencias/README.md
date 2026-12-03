@@ -2,6 +2,8 @@
 
 Fecha de verificación local: 3 de diciembre de 2026. URL local: http://127.0.0.1:5173/
 
+La ubicación exacta de cada evidencia y los pasos para revisarla están en [referencias_por_item.md](./referencias_por_item.md).
+
 | Códigos | Evidencia disponible | Límite |
 |---|---|---|
 | A1-A5 | Informe técnico PDF, secciones 1 y 2; vista `?view=accessibility` | A1 carece de captura del contraste sobre foto; A3 carece de enlace remoto. |

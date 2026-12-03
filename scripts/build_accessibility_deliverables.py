@@ -39,10 +39,40 @@ statuses = {
     'C1': 'No cumple', 'C2': 'No cumple', 'C3': 'Parcial', 'C4': 'No cumple',
     'C5': 'Parcial', 'C6': 'No cumple', 'C7': 'Parcial', 'C8': 'Parcial', 'C9': 'Cumple',
 }
+evidence = {
+    'A1': 'Informe técnico PDF, p. 1 (caso de portada); src/styles.css:66-80 (foto y capa). Falta medición y captura.',
+    'A2': 'Informe técnico PDF, p. 1 (tabla de 6 barreras); src/styles.css:66-80 y src/App.jsx:430-479 (elementos analizados).',
+    'A3': 'Informe técnico PDF, pp. 1-2; src/App.jsx:59-103 (ajustes), 380-391 (audio), 552-573 (vistas). Falta enlace externo.',
+    'A4': 'Informe técnico PDF, p. 1 (tabla POUR); src/App.jsx:241-247, 472-484 y 553-573.',
+    'A5': 'src/App.jsx:395-413 (declaración); vista /?view=accessibility; Informe técnico PDF, pp. 1 y 6 (normativa y E5).',
+    'B1': 'Informe técnico PDF, p. 2: fichas de Valeria, Andrés y Lucía con objetivo, contexto y tecnología de apoyo.',
+    'B2': 'Informe técnico PDF, p. 2: 3 mapas de empatía y 6 escenarios. Falta ejecutarlos con participantes.',
+    'B3': 'Informe técnico PDF, p. 2: matriz persona/necesidad/decisión/vista; src/App.jsx:552-573 (vistas).',
+    'B4': 'src/App.jsx:137-155 (navegación), 241-247 (estado), 476-488 (formulario); Informe técnico PDF, p. 2. E3 externo pendiente.',
+    'B5': 'src/App.jsx:260,316,331,362 (alt); src/styles.css:243-251,376-385 (texto/contraste); src/App.test.jsx:146-160. Falta captura 200%.',
+    'B6': 'src/App.jsx:380-391 (controles y transcripción); public/assets/accessibility-summary.m4a; src/App.test.jsx:184-188.',
+    'B7': 'src/App.jsx:435-479 (teclado, foco, etiquetas); src/styles.css:29,62; src/App.test.jsx:109-123. Falta grabación.',
+    'B8': 'src/App.jsx:44-103,500-510 (menú y guardado); src/styles.css:243-260 (4 ajustes); src/App.test.jsx:133-172.',
+    'C3': 'src/App.jsx:435-462 (Esc y foco); src/App.test.jsx:109-123; src/styles.css:29. Falta auditoría y grabación completas.',
+    'C5': 'Informe técnico PDF, p. 3 (fórmula y 4 pares); src/styles.css:1-15,404-420 (colores). Falta captura CCA.',
+    'C7': 'Informe técnico PDF, p. 4 (H01-H10); src/App.jsx:380-391,435-462,552-573. Falta traza de commit por hallazgo.',
+    'C8': 'src/styles.css:419-420 (cabecera interior); src/App.jsx:552-573 (vistas); Informe técnico PDF, p. 4. Faltan capturas antes/después.',
+    'C9': 'Informe técnico PDF, p. 5 (reflexión ética y social).',
+}
+assert set(evidence) == {code for code, status in statuses.items() if status != 'No cumple'}
+import re
+for code, detail in evidence.items():
+    for relative_path, line in re.findall(r'(src/[A-Za-z.]+):(\d+)', detail):
+        path = ROOT / relative_path
+        assert path.exists() and 1 <= int(line) <= len(path.read_text().splitlines()), (code, relative_path, line)
 for table in d.tables[1:]:
     for row in table.rows[1:]:
         code = row.cells[0].text.strip()
+        row.cells[2].text = evidence.get(code, '')
         row.cells[3].text = statuses[code]
+        for paragraph in row.cells[2].paragraphs:
+            for run in paragraph.runs:
+                run.font.size = Pt(8)
         for paragraph in row.cells[3].paragraphs:
             for run in paragraph.runs:
                 run.font.size = Pt(8)
@@ -208,5 +238,47 @@ def footer(canvas, document):
     canvas.restoreState()
 
 SimpleDocTemplate(str(OUT_PDF), pagesize=A4, leftMargin=40, rightMargin=40, topMargin=44, bottomMargin=42, title='Informe técnico de accesibilidad SJL').build(story, onFirstPage=footer, onLaterPages=footer)
+
+checks = {
+    'A1': 'Comparar el ejemplo de la portada en el informe con la foto y la capa CSS. El contraste sobre la imagen aún necesita medición.',
+    'A2': 'Revisar las seis filas de la tabla del informe y localizar los elementos citados en el CSS y el diálogo.',
+    'A3': 'Abrir las cinco vistas mediante el menú; probar ajustes y escuchar o leer el resumen de audio.',
+    'A4': 'Comparar cada fila de la tabla POUR del informe con los componentes indicados del código.',
+    'A5': 'Abrir la vista de accesibilidad desde el pie y comparar su contenido con el anexo E5 del informe.',
+    'B1': 'Leer las tres fichas; son perfiles hipotéticos de diseño, no personas que hayan participado en pruebas.',
+    'B2': 'Leer mapa y dos tareas por ficha. No hay resultados de ejecución con usuarios.',
+    'B3': 'Seguir cada fila de la matriz hasta la decisión y la vista implementada.',
+    'B4': 'Navegar entre vistas, expandir servicios y abrir el formulario. El informe relaciona esas acciones con cinco principios.',
+    'B5': 'Comprobar los cuatro alt en JSX y las reglas CSS; activar texto al 200 %. Falta captura formal de zoom.',
+    'B6': 'En la portada, reproducir y pausar Audio overview; abrir Read the audio transcript y comparar el texto.',
+    'B7': 'Revisar el control de foco, Escape y campos requeridos. La prueba automatizada cubre el diálogo; falta grabación completa de teclado.',
+    'B8': 'Abrir Accessibility options, modificar los cuatro ajustes y recargar; se guardan en localStorage.',
+    'C3': 'Ejecutar la prueba de foco del diálogo; después realizar el recorrido manual completo y grabarlo, que sigue pendiente.',
+    'C5': 'Recalcular los cuatro pares con la fórmula del informe y los colores CSS; falta comprobación capturada con CCA.',
+    'C7': 'Revisar H01-H10 en el informe; las verificaciones faltantes se identifican como pendientes o parciales.',
+    'C8': 'Abrir la declaración para ver la cabecera oscura y revisar las cinco vistas; faltan capturas comparativas y auditoría final.',
+    'C9': 'Leer la reflexión completa de la página 5 del informe.',
+}
+missing = {
+    'C1': 'Sin exportaciones de tres herramientas para tres vistas antes y después.',
+    'C2': 'Sin tres hallazgos manuales contrastados con los resultados de herramientas.',
+    'C4': 'Sin grabación o transcripción de dos tareas con TalkBack, VoiceOver o NVDA.',
+    'C6': 'Sin participantes reales, consentimientos ni métricas; el usuario confirmó que aún no los tiene.',
+}
+lines = [
+    '# Evidencia por ítem',
+    '',
+    'Rutas relativas a la carpeta del proyecto. El archivo Word contiene estas referencias en la columna de evidencia; las entradas No cumple dejan la celda vacía.',
+    'Fecha local: 3 de diciembre de 2026. App: http://127.0.0.1:5173/. Versión del código: commit local c3a9e0b.',
+    'Las páginas citadas corresponden a Informe técnico de accesibilidad SJL.pdf. Para revisar una línea de código, abra el archivo indicado y vaya al número después de los dos puntos.',
+    '',
+]
+for code, status in statuses.items():
+    lines += [f'## {code} — {status}', '']
+    if code in evidence:
+        lines += [f'**Dónde está:** {evidence[code]}', '', f'**Cómo comprobarlo:** {checks[code]}', '']
+    else:
+        lines += [f'**Pendiente:** {missing[code]}', '']
+(ROOT / 'evidencias' / 'referencias_por_item.md').write_text('\n'.join(lines), encoding='utf-8')
 print(OUT_DOCX)
 print(OUT_PDF)

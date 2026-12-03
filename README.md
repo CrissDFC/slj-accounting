@@ -8,6 +8,8 @@ El botón **Accessibility options** permite ampliar texto hasta 200 %, activar a
 
 La evidencia y los límites del examen están en [Informe técnico de accesibilidad SJL.pdf](./Informe%20técnico%20de%20accesibilidad%20SJL.pdf) y [Examen Final – Lista de Chequeo diligenciada.docx](./Examen%20Final%20%E2%80%93%20Lista%20de%20Chequeo%20diligenciada.docx). La meta es WCAG 2.1 AA; no se declara conformidad integral sin auditoría completa ni pruebas con participantes.
 
+La ruta exacta de cada evidencia del Word y el modo de comprobarla están en [evidencias/referencias_por_item.md](./evidencias/referencias_por_item.md).
+
 Landing editorial institucional creada en React + Vite. Funciona únicamente en local y no incluye publicación, backend, analítica ni envío real de formularios.
 
 ## Ejecutar
