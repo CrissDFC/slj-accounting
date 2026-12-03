@@ -1,0 +1,65 @@
+
+> sjl-accounting-advice-hub@1.0.0 test
+> vitest run --run
+
+
+ RUN  v3.2.7 /Users/cristianfonseca/Documents/landing test
+
+ ✓ src/App.test.jsx (15 tests) 528ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  14:38:21
+   Duration  2.59s (transform 108ms, setup 100ms, collect 1.48s, tests 528ms, environment 272ms, prepare 54ms)
+
+
+> sjl-accounting-advice-hub@1.0.0 build
+> vite build
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 4582 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                          0.69 kB │ gzip:   0.41 kB
+dist/assets/epilogue-vietnamese-400-normal-BDhCKtHJ.woff2                5.21 kB
+dist/assets/epilogue-vietnamese-500-normal-Bb9ERBWg.woff2                5.35 kB
+dist/assets/epilogue-vietnamese-600-normal-vuqwiQLv.woff2                5.49 kB
+dist/assets/cormorant-garamond-vietnamese-400-normal-6K-YXo6g.woff2      6.74 kB
+dist/assets/cormorant-garamond-vietnamese-500-normal-BZGLGj12.woff2      6.76 kB
+dist/assets/epilogue-vietnamese-400-normal-D6v1rLTh.woff                 6.94 kB
+dist/assets/epilogue-vietnamese-500-normal-BYDNxV7D.woff                 7.02 kB
+dist/assets/epilogue-vietnamese-600-normal-sDvsJZKn.woff                 7.11 kB
+dist/assets/cormorant-garamond-vietnamese-400-normal-4uxlocMh.woff       9.32 kB
+dist/assets/cormorant-garamond-vietnamese-500-normal-DqXqCC0q.woff       9.33 kB
+dist/assets/cormorant-garamond-cyrillic-400-normal-DD2KOZkl.woff2       12.78 kB
+dist/assets/cormorant-garamond-cyrillic-500-normal-CyAY5ZLS.woff2       12.92 kB
+dist/assets/cormorant-garamond-cyrillic-ext-400-normal-W3Dto7M0.woff2   13.92 kB
+dist/assets/cormorant-garamond-cyrillic-ext-500-normal-Yta7XZ9C.woff2   14.10 kB
+dist/assets/epilogue-latin-400-normal-8JEYEp9J.woff2                    14.27 kB
+dist/assets/epilogue-latin-ext-400-normal-CWyPZsvD.woff2                14.36 kB
+dist/assets/epilogue-latin-500-normal-BNODJPoZ.woff2                    14.59 kB
+dist/assets/epilogue-latin-600-normal-D8BqY1hl.woff2                    14.70 kB
+dist/assets/epilogue-latin-ext-500-normal-D9xFf-PL.woff2                14.91 kB
+dist/assets/epilogue-latin-ext-600-normal-B8d75QNE.woff2                15.09 kB
+dist/assets/cormorant-garamond-cyrillic-400-normal-CVFrM67f.woff        15.70 kB
+dist/assets/cormorant-garamond-cyrillic-500-normal-DkJXBcIH.woff        15.76 kB
+dist/assets/cormorant-garamond-cyrillic-ext-400-normal-DLdKLAvx.woff    17.43 kB
+dist/assets/cormorant-garamond-cyrillic-ext-500-normal-lsPpqi9g.woff    17.55 kB
+dist/assets/epilogue-latin-400-normal-BXcZOK1z.woff                     18.58 kB
+dist/assets/epilogue-latin-500-normal-dtyNCBzt.woff                     18.74 kB
+dist/assets/epilogue-latin-600-normal-B5TlYxRi.woff                     18.81 kB
+dist/assets/epilogue-latin-ext-400-normal-BxSzO5XL.woff                 19.33 kB
+dist/assets/epilogue-latin-ext-500-normal-GUCYhfP5.woff                 19.84 kB
+dist/assets/cormorant-garamond-latin-ext-400-normal-Drx2k2n9.woff2      19.89 kB
+dist/assets/epilogue-latin-ext-600-normal-C0owflia.woff                 19.97 kB
+dist/assets/cormorant-garamond-latin-ext-500-normal-CH1kM7og.woff2      20.20 kB
+dist/assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2          22.88 kB
+dist/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2          23.31 kB
+dist/assets/cormorant-garamond-latin-ext-400-normal-uvC0WHQr.woff       27.93 kB
+dist/assets/cormorant-garamond-latin-ext-500-normal-DYeaGGzO.woff       28.28 kB
+dist/assets/cormorant-garamond-latin-400-normal-B7YtguxJ.woff           30.98 kB
+dist/assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff           31.37 kB
+dist/assets/index-D2zCC6Ws.css                                          39.33 kB │ gzip:   7.98 kB
+dist/assets/index-zU3BUmfJ.js                                          381.26 kB │ gzip: 127.07 kB
+✓ built in 1.80s
